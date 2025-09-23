@@ -53,7 +53,7 @@ start_python_container() {
     docker build -t "$python_image_name" .
 
     echo "Running the ETL pipeline container"
-    docker run --rm \
+    docker run \
         --name "$python_container_name" \
         --network "$network_name" \
         -e db_user="$db_user" \
