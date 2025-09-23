@@ -93,3 +93,4 @@ Once the pipeline was working flawlessly in my local environment, I moved to con
 After setting up the Docker environment, I made sure my Docker Desktop application was running. I then sourced my `env.sh` and ran the bash script.  
 
 The script successfully executed, demonstrating a complete and automated ETL process from a remote data source into a local, containerized PostgreSQL database.  
+
