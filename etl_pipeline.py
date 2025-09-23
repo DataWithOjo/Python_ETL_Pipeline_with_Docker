@@ -1,7 +1,7 @@
 import os
 import requests
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
 from config import database_url, source_url, schema_name, source_folder, table_name
 
@@ -69,6 +69,10 @@ def load_data(df: pd.DataFrame, conn_string: str, table_name: str, schema_name: 
         engine = create_engine(conn_string)
         
         with engine.connect() as conn:
+            conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS {schema_name}'))
+            conn.commit()
+            print(f"Schema '{schema_name}' created successfully.")
+            
             df.to_sql(
                 name=table_name,
                 con=conn,

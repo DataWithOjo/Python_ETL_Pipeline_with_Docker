@@ -29,18 +29,18 @@ start_db() {
     else
         echo "Created and running new PostgreSQL container '$db_container_name'"
         docker run -d \
+            -p 5432:5432 \
             --name "$db_container_name" \
             --network "$network_name" \
             -e POSTGRES_USER="$db_user" \
             -e POSTGRES_PASSWORD="$db_password" \
             -e POSTGRES_DB="$db_name" \
-            -p 5432:5432 \
             postgres:15
     fi 
 
     # Wait for the Postgres_db to be ready
     echo "Waiting for postgreSQL to be available"
-    until docker exec "$db_container_name" pg_isready -U "$db_user"; do 
+    until docker exec "$db_container_name" pg_isready -U "$db_user" >/dev/null 2>&1; do 
         echo -n "." 
         sleep 1
     done 
