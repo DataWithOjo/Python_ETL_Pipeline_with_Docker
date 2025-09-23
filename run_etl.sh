@@ -34,7 +34,8 @@ start_db() {
             -e POSTGRES_USER="$db_user" \
             -e POSTGRES_PASSWORD="$db_password" \
             -e POSTGRES_DB="$db_name" \
-            postgres:15 || { echo "Error: Failed to create and run database container." >&2; exit 1; }
+            -p 5432:5432 \
+            postgres:15
     fi 
 
     # Wait for the Postgres_db to be ready
@@ -58,6 +59,7 @@ start_python_container() {
         -e db_user="$db_user" \
         -e db_password="$db_password" \
         -e db_name="$db_name" \
+        -e schema_name="$schema_name" \
         -e db_host="$db_container_name" \
         -e db_port="$db_port" \
         "$python_image_name"
